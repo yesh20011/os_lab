@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include <sys/types.h>
+#include <dirent.h>
+#include <stdlib.h>
+
+void main(int argc, char *argv[])
+{
+    DIR *dp;
+    struct dirent *dirp;
+    if (argc < 2)
+    {
+        printf("\nYou are not passing the directory\n");
+        exit(1);
+    }
+    dp = opendir(argv[1]);
+
+    if (dp == NULL)
+    {
+        printf("DOESNOT EXIST!!!");
+        exit(1);
+    }
+    while ((dirp = readdir(dp)) != NULL)
+        printf("%s", dirp->d_name);
+    closedir(dp);
+}

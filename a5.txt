@@ -1,0 +1,29 @@
+#include <fcntl.h>
+#include <unistd.h>
+#include <stdio.h>
+
+int main()
+{
+    int fd;
+    char buf[20];
+    fd = open("file.txt", O_RDONLY);
+
+    read(fd, buf, 10); // i. first 10 chars
+    write(1, buf, 10);
+    printf("\n");
+
+    lseek(fd, 5, SEEK_CUR); // ii. skip 5 chars
+    printf("\n");
+
+    lseek(fd, -5, SEEK_END); // iii. 5th last char
+    read(fd, buf, 1);
+    write(1, buf, 1);
+    printf("\n");
+
+    lseek(fd, 2, SEEK_SET); // iv. 3rd char
+    read(fd, buf, 1);
+    write(1, buf, 1);
+
+    close(fd);
+    return 0;
+}
